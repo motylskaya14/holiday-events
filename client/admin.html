@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Административная панель</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Holiday Events</div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="services.html">Каталог</a>
+      <a href="#" onclick="logout()">Выход</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <span class="badge-gold">Панель управления</span>
+      <h1>Административная панель</h1>
+      <p>
+        Раздел предназначен для просмотра заявок, управления услугами,
+        категориями и пользовательскими данными.
+      </p>
+    </section>
+
+    <div class="admin-layout">
+      <aside class="sidebar">
+        <a href="#" class="admin-menu active" data-section="requests">Заявки</a>
+        <a href="#" class="admin-menu" data-section="services">Услуги</a>
+        <a href="#" class="admin-menu" data-section="categories">Категории</a>
+        <a href="#" class="admin-menu" data-section="users">Пользователи</a>
+      </aside>
+
+      <div>
+        <section class="section admin-section active" id="section-requests">
+          <h2>Управление заявками</h2>
+
+          <label>
+            Фильтр по статусу
+            <select id="statusFilter">
+              <option value="Все">Все</option>
+              <option value="новая">новая</option>
+              <option value="в обработке">в обработке</option>
+              <option value="выполнена">выполнена</option>
+              <option value="отклонена">отклонена</option>
+            </select>
+          </label>
+
+          <div id="adminRequestsList"></div>
+        </section>
+
+        <section class="section admin-section" id="section-services">
+          <h2>Управление услугами</h2>
+          <p>
+            Здесь администратор может добавлять, редактировать и удалять услуги,
+            отображаемые в каталоге.
+          </p>
+
+          <form class="form" id="serviceForm">
+            <input type="hidden" id="serviceId">
+
+            <label>
+              Название услуги
+              <input class="input" type="text" id="serviceTitle" placeholder="Например, Аниматор">
+            </label>
+
+            <label>
+              Категория
+              <select id="serviceCategory"></select>
+            </label>
+
+            <label>
+              Описание
+              <textarea id="serviceDescription" placeholder="Краткое описание услуги"></textarea>
+            </label>
+
+            <label>
+              Стоимость
+              <input class="input" type="number" id="servicePrice" min="1" placeholder="Например, 10000">
+            </label>
+
+            <label>
+              Путь к изображению
+              <input class="input" type="text" id="serviceImage" placeholder="images/services/host.jpg">
+            </label>
+
+            <div class="inline-actions">
+              <button type="submit" id="serviceSubmitButton">Добавить услугу</button>
+              <button type="button" class="secondary" id="serviceCancelButton">Отменить редактирование</button>
+            </div>
+
+            <div class="message" id="serviceMessage"></div>
+          </form>
+
+          <div id="adminServicesList"></div>
+        </section>
+
+        <section class="section admin-section" id="section-categories">
+          <h2>Управление категориями</h2>
+          <p>
+            Здесь администратор может добавлять, редактировать и удалять категории
+            для фильтрации услуг.
+          </p>
+
+          <form class="form" id="categoryForm">
+            <input type="hidden" id="categoryId">
+
+            <label>
+              Название категории
+              <input class="input" type="text" id="categoryName" placeholder="Например, Аниматоры">
+            </label>
+
+            <div class="inline-actions">
+              <button type="submit" id="categorySubmitButton">Добавить категорию</button>
+              <button type="button" class="secondary" id="categoryCancelButton">Отменить редактирование</button>
+            </div>
+
+            <div class="message" id="categoryMessage"></div>
+          </form>
+
+          <div id="adminCategoriesList"></div>
+        </section>
+
+        <section class="section admin-section" id="section-users">
+          <h2>Пользователи</h2>
+          <p>
+            В разделе отображаются зарегистрированные пользователи системы и их роли.
+          </p>
+
+          <div id="adminUsersList"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

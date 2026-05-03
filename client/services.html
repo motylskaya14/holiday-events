@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Каталог услуг</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Holiday Events</div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="services.html">Услуги</a>
+      <a href="request.html">Заявка</a>
+      <a href="account.html">Личный кабинет</a>
+      <a href="login.html">Вход</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <h1>Каталог услуг</h1>
+
+      <input
+        class="input"
+        id="searchInput"
+        type="text"
+        placeholder="Поиск услуги"
+      >
+
+      <div class="filters" id="categoryFilters"></div>
+
+      <div class="message" id="selectedInfo">Выбрано услуг: 0</div>
+    </section>
+
+    <section>
+      <div
+        class="cards"
+        id="servicesList"
+        style="align-items: stretch; grid-auto-rows: 1fr;"
+      ></div>
+    </section>
+
+    <section class="section">
+      <a class="button" href="request.html">Перейти к оформлению заявки</a>
+    </section>
+  </main>
+
+  <script src="js/api.js?v=3"></script>
+  <script src="js/services.js?v=3"></script>
+</body>
+</html>

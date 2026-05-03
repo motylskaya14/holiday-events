@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Оформление заявки</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Holiday Events</div>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="services.html">Услуги</a>
+      <a href="account.html">Личный кабинет</a>
+      <a href="#" onclick="logout()">Выход</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Оформление заявки</h1>
+
+    <section class="section">
+      <h2>Выбранные услуги</h2>
+      <div id="selectedServicesList" class="selected-services-box"></div>
+      <a href="services.html">Изменить список услуг</a>
+    </section>
+
+    <form class="form" id="requestForm">
+      <label>
+        Тип мероприятия
+        <input class="input" type="text" id="eventType" placeholder="Например, день рождения">
+      </label>
+
+      <label>
+        Дата проведения
+        <input class="input" type="date" id="eventDate">
+      </label>
+
+      <label>
+        Количество гостей
+        <input class="input" type="number" id="guestsCount" min="1">
+      </label>
+
+      <label>
+        Контактный телефон
+        <input class="input" type="tel" id="phone" placeholder="+7 (900) 000-00-00">
+      </label>
+
+      <label>
+        Комментарий
+        <textarea id="comment" placeholder="Дополнительные пожелания"></textarea>
+      </label>
+
+      <button type="submit">Отправить заявку</button>
+
+      <div class="message" id="requestMessage"></div>
+    </form>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/request.js"></script>
+</body>
+</html>
